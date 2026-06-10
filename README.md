@@ -1,64 +1,238 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400"></a></p>
+# edunet
+# Laravel Form Builder Assessment
 
-<p align="center">
-<a href="https://travis-ci.org/laravel/framework"><img src="https://travis-ci.org/laravel/framework.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+## Overview
 
-## About Laravel 
+This project is a drag-and-drop Form Builder developed using Laravel.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+The application allows users to:
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+* Create forms visually using drag and drop.
+* Add multiple field types.
+* Configure field properties.
+* Reorder fields.
+* Duplicate or remove fields.
+* Generate JSON schema output.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+---
 
-## Learning Laravel
+## Features
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### Form Metadata
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains over 1500 video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+* Form Title (max 200 characters)
+* Live character counter
+* Form Submission URL display
 
-## Laravel Sponsors
+### Form Builder
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the Laravel [Patreon page](https://patreon.com/taylorotwell).
+Supported field types:
 
-### Premium Partners
+* Text
+* Textarea
+* Number
+* Email
+* Phone
+* Dropdown
+* Radio
+* Checkbox
+* Date
+* File Upload
+* etc etc..
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Cubet Techno Labs](https://cubettech.com)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[Many](https://www.many.co.uk)**
-- **[Webdock, Fast VPS Hosting](https://www.webdock.io/en)**
-- **[DevSquad](https://devsquad.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[OP.GG](https://op.gg)**
-- **[WebReinvent](https://webreinvent.com/?utm_source=laravel&utm_medium=github&utm_campaign=patreon-sponsors)**
-- **[Lendio](https://lendio.com)**
+### Field Operations
 
-## Contributing
+* Drag field from palette to canvas
+* Reorder fields using drag and drop
+* Edit field properties
+* Duplicate field
+* Delete field
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### Field Configuration
 
-## Code of Conduct
+Supported properties:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+* Label
+* Placeholder
+* Required
+* CSS Class
+* Default Value
+* Min Length
+* Max Length
+* Dropdown Options
+* Radio Options
+* Checkbox Options
 
-## Security Vulnerabilities
+### Output
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+* JSON schema generation on Next button click
 
-## License
+---
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Technology Stack
+
+* PHP 8.x
+* Laravel
+* JavaScript (Vanilla JS)
+* Bootstrap
+* Font Awesome
+* HTML5 Drag & Drop API
+
+---
+
+## Drag & Drop Library Choice
+
+### Approach Used
+The Form Builder uses a custom drag-and-drop implementation built with the native HTML5 Drag & Drop API and Vanilla JavaScript.
+Key events used:
+* dragstart
+* dragover
+* dragleave
+* drop
+
+### Libraries Used
+Font Awesome
+Used for:
+
+* Edit field action
+* Duplicate field action
+* Delete field action
+* UI enhancements
+
+**Reason for choosing:**
+
+* Lightweight CDN integration
+* Consistent icon design
+* Industry-standard icon library
+
+**Form Builder**
+
+The application includes a custom-built Form Builder module that supports:
+
+* Drag-and-drop field placement
+* Field reordering
+* Field configuration
+* Dynamic option management
+* Real-time preview updates
+* JSON schema generation
+
+## Setup Instructions
+
+### Clone Repository
+
+```bash
+git clone <repository-url>
+cd <project-folder>
+```
+
+### Install Dependencies
+
+```bash
+composer install
+```
+
+### Environment Configuration
+
+```bash
+cp .env.example .env
+```
+
+Generate application key:
+
+```bash
+php artisan key:generate
+```
+
+### Run Application
+
+```bash
+php artisan serve
+```
+
+Open:
+
+```text
+http://127.0.0.1:8000
+```
+
+No additional configuration is required.
+
+---
+
+## Assumptions Made
+
+1. Settings tab is present for UI completeness but only Form Editor functionality is implemented as required.
+2. Form schema is generated on the client side.
+3. JSON output is displayed/generated through the Next button.
+4. Database persistence was not required by the assessment specification.
+5. Validation rules are represented within field configuration metadata.
+6. Drag-and-drop functionality is limited to the Form Editor section.
+
+---
+
+## Sample JSON Output
+
+```json
+{
+  "title": "LMS",
+  "submissionUrl": "http://127.0.0.1:8000/form/submit",
+  "createdAt": "2026-06-10T13:28:30.211Z",
+  "fields": [
+    {
+      "id": "f_1781097662333",
+      "type": "text",
+      "label": "First name",
+      "placeholder": "Enter first name",
+      "required": false
+    },
+    {
+      "id": "f_1781097662334",
+      "type": "text",
+      "label": "Last name",
+      "placeholder": "Enter last name",
+      "required": false
+    },
+    {
+      "id": "f_1781097662335",
+      "type": "email",
+      "label": "Email Id",
+      "placeholder": "Enter email-id",
+      "required": false
+    },
+    {
+      "id": "f_1781097662336",
+      "type": "phone",
+      "label": "Phone Number",
+      "placeholder": "",
+      "required": false
+    }
+  ]
+}
+```
+
+---
+
+## Project Structure
+
+```text
+app/
+public/
+resources/
+routes/
+```
+
+Key files:
+
+```text
+resources/views/form.blade.php
+public/js/form-builder.js
+public/css/form-builder.css
+```
+
+---
+
+## Author
+
+Sudhir Sharma
+Laravel Developer
+
