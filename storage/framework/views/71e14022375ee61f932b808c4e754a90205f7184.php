@@ -1,0 +1,7 @@
+		<script src="<?php echo e(asset('js/jquery-3.2.1.min.js')); ?>"></script>
+		<script src="<?php echo e(asset('plugins/bootstrap/js/popper.min.js')); ?>"></script>
+		<script src="<?php echo e(asset('plugins/bootstrap/js/bootstrap.min.js')); ?>"></script>
+		<script src="<?php echo e(asset('plugins/sidemenu/sidemenu.js')); ?>"></script>
+		<script src="<?php echo e(asset('js/admin-custom.js')); ?>"></script>
+		<script src="<?php echo e(asset('js/form-builder.js')); ?>"></script>
+		<?php /**PATH C:\Users\ASUS\Downloads\OneDrive_2026-06-09\Frontend UI Dev Assigment\resources\views/includes/js.blade.php ENDPATH**/ ?>
